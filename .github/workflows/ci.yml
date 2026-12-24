@@ -1,0 +1,27 @@
+name: Roku CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate package structure and SceneGraph XML
+        run: |
+          test -f manifest
+          test -f source/main.brs
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          for path in sorted(Path("components").glob("*.xml")):
+              ET.parse(path)
+              print("valid:", path)
+          PY
+      - name: Build sideload archive
+        run: |
+          zip -r /tmp/Jetsam-Roku-sideload.zip manifest source components images
+          unzip -t /tmp/Jetsam-Roku-sideload.zip

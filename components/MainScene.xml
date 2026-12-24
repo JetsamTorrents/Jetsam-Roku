@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component name="MainScene" extends="Scene">
+  <children>
+    <Rectangle id="background" width="1920" height="1080" color="#09070d" />
+    <Label id="brand" translation="[72,38]" width="600" height="64" text="JETSAM" />
+    <Label id="status" translation="[72,105]" width="1700" height="42" />
+    <LabelList id="nav" translation="[64,190]" itemSize="[260,66]" numRows="7" itemSpacing="[0,10]" />
+    <MarkupGrid id="grid" translation="[360,205]" itemComponentName="ItemCard" numColumns="6" numRows="2" itemSize="[220,360]" itemSpacing="[24,22]" />
+    <Label id="detailTitle" translation="[360,940]" width="1480" height="48" />
+    <Label id="detailOverview" translation="[360,985]" width="1480" height="76" maxLines="2" wrap="true" />
+    <LabelList id="sources" translation="[360,790]" itemSize="[650,58]" numRows="4" itemSpacing="[0,8]" visible="false" />
+    <Video id="video" width="1920" height="1080" visible="false" />
+    <Timer id="heartbeatTimer" duration="8" repeat="true" />
+  </children>
+  <script type="text/brightscript" uri="pkg:/components/MainScene.brs" />
+</component>
